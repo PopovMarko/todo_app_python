@@ -1,0 +1,91 @@
+# =====================
+# Python
+# =====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+wheels/
+share/python-wheels/
+MANIFEST
+
+# =====================
+# uv
+# =====================
+# uv creates a virtual environment here by default
+.venv/
+
+# uv cache (usually stored outside repo, but ignore if local)
+.uv_cache/
+
+# Keep uv.lock committed! Do NOT ignore it -
+# it ensures reproducible installs across machines.
+# uv.lock
+
+# =====================
+# Virtual environments (other tools, just in case)
+# =====================
+venv/
+env/
+ENV/
+.python-version
+
+# =====================
+# Testing / coverage
+# =====================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# =====================
+# Type checkers / linters
+# =====================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pytype/
+
+# =====================
+# Jupyter
+# =====================
+.ipynb_checkpoints/
+
+# =====================
+# Environment variables / secrets
+# =====================
+.env
+.env.*
+!.env.example
+
+# =====================
+# Editors / IDE
+# =====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =====================
+# OS files
+# =====================
+.DS_Store
+Thumbs.db
+
+# =====================
+# Logs
+# =====================
+*.log
+logs/
