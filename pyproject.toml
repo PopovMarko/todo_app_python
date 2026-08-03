@@ -3,17 +3,15 @@ name = "todo-app"
 version = "0.1.0"
 description = "Classic ToDo application with statistics for educational purposes"
 readme = "README.md"
-authors = [
-    { name = "Mark Popov", email = "hawk691@gmail.com" }
-]
+authors = [{ name = "Mark Popov", email = "hawk691@gmail.com" }]
 requires-python = ">=3.14"
 dependencies = [
-    "alembic>=1.18.5",
-    "asyncpg>=0.31.0",
-    "fastapi>=0.141.1",
-    "pydantic-settings>=2.14.2",
-    "sqlalchemy[asyncio]>=2.0.51",
-    "uvicorn[standard]>=0.52.0",
+	"alembic>=1.18.5",
+	"asyncpg>=0.31.0",
+	"fastapi>=0.141.1",
+	"pydantic-settings>=2.14.2",
+	"sqlalchemy[asyncio]>=2.0.51",
+	"uvicorn[standard]>=0.52.0",
 ]
 
 [project.scripts]
@@ -25,10 +23,14 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "aiosqlite>=0.22.1",
-    "httpx>=0.28.1",
-    "mypy>=2.3.0",
-    "pytest>=9.1.1",
-    "pytest-asyncio>=1.4.0",
-    "ruff>=0.16.1",
+	"aiosqlite>=0.22.1",
+	"httpx>=0.28.1",
+	"mypy>=2.3.0",
+	"pytest>=9.1.1",
+	"pytest-asyncio>=1.4.0",
+	"ruff>=0.16.1",
 ]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
