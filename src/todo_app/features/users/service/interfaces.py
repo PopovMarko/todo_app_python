@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from core.entities.user import User, NewUser
+from todo_app.core.entities.user import User, NewUser
 
 
 class UserRepositoryInterface(ABC):
@@ -14,7 +14,7 @@ class UserRepositoryInterface(ABC):
     def get_user_by_email(self, email: str) -> User: ...
 
     @abstractmethod
-    def get_users(self, limit: int = 100, ofset: int = 0) -> list[User]: ...
+    def get_users(self, limit: int = 100, offset: int = 0) -> list[User]: ...
 
     @abstractmethod
     def update_user(self, user_patch: User) -> User: ...
