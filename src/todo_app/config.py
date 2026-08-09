@@ -9,5 +9,9 @@ class Settings(BaseSettings):
     host: str
     port: str
 
+    @property
+    def database_url(self) -> str:
+        return f"postgresql+asyncpg://{self.user}:{self.password}@{self.host}:{self.port}/{self.db}"
+
 
 settings = Settings()

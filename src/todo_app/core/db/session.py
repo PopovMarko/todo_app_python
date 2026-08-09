@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from todo_app.config import settings
 
-connection_string = f"postgresql+asyncpg://{settings.user}:{settings.password}@{settings.host}:{settings.port}/{settings.db}"
+connection_string = settings.database_url
 engine = create_async_engine(connection_string)
 async_session_factory = async_sessionmaker(engine, expire_on_commit=False)
 

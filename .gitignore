@@ -88,6 +88,7 @@ Thumbs.db
 # Claude config
 # =====================
 CLAUDE.md
+.claude
 
 # =====================
 # Logs
