@@ -17,5 +17,11 @@ class UserResponse(BaseModel):
     created_at: datetime
 
 
+class UserUpdateRequest(BaseModel):
+    name: str | None = None
+    email: str | None = None
+    is_active: bool | None = None
+
+
 class UsersResponse(BaseModel):
     users_data: list[UserResponse]

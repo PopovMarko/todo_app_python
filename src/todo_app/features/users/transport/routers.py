@@ -5,15 +5,17 @@ from todo_app.features.users.service.service import UserService
 from todo_app.features.users.transport.schemas import (
     UserCreateRequest,
     UserResponse,
+    UserUpdateRequest,
     UsersResponse,
 )
+from todo_app.features.users.transport.dependencies import get_user_service
 
 router = APIRouter(prefix="/users", tags=["users"])
 
 
 def to_response(user: User) -> UserResponse:
     return UserResponse(
-        user_id=user.user_id,
+        id=user.id,
         name=user.name,
         email=user.email,
         is_active=user.is_active,
@@ -27,7 +29,7 @@ async def create_user(
 ) -> UserResponse:
     registsation = UserRegistration(request.name, request.email, request.password)
 
-    user = service.register_user(registsation)
+    user = await service.register_user(registsation)
 
     return to_response(user)
 
@@ -36,24 +38,29 @@ async def create_user(
 async def get_user(
     user_id: int, service: UserService = Depends(get_user_service)
 ) -> UserResponse:
-    user = service.get_user_by_id(user_id)
+    user = await service.get_user_by_id(user_id)
     return to_response(user)
 
 
 @router.get("/")
-async def get_users(service: UserService = Depends(get_user_service)):
-    users = service.get_users(limit=100, offset=0)
+async def get_users(service: UserService = Depends(get_user_service)) -> UsersResponse:
+    users = await service.get_users(limit=100, offset=0)
     users_data = [to_response(user) for user in users]
     return UsersResponse(users_data=users_data)
 
 
-@router.patch("/users/{user_id}")
+@router.patch("/{user_id}")
 async def update_user(
-    update_user: UpdateUser, service: UserService = Depends(get_user_service)
-):
-    pass
+    user_id: int,
+    update_user: UserUpdateRequest,
+    service: UserService = Depends(get_user_service),
+) -> UserResponse:
+    patch_user = UpdateUser(
+        name=update_user.name, email=update_user.email, is_active=update_user.is_active
+    )
+    return to_response(await service.update_user(user_id, patch_user))
 
 
 @router.delete("/{user_id}")
 async def delete_user(user_id: int, service: UserService = Depends(get_user_service)):
-    pass
+    await service.delete_user(user_id)
